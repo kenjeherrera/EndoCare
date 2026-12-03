@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Patient | EndoCare</title>
+</head>
+<body>
+
+    <h1>Register New Patient</h1>
+    <p>Enter the patient's information below.</p>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if success %}
+        <p style="color: green;">Patient registered successfully!</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('register_patient') }}">
+
+        <label>First Name</label>
+        <input type="text" name="first_name" required>
+
+        <br><br>
+
+        <label>Last Name</label>
+        <input type="text" name="last_name" required>
+
+        <br><br>
+
+        <label>Date of Birth</label>
+        <input type="date" name="date_of_birth">
+
+        <br><br>
+
+        <label>Sex</label>
+        <select name="sex">
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <br><br>
+
+        <label>Contact Number</label>
+        <input type="text" name="contact_number">
+
+        <br><br>
+
+        <label>Address</label>
+        <textarea name="address"></textarea>
+
+        <br><br>
+
+        <button type="submit">Register Patient</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

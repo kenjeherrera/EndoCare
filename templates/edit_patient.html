@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Patient - EndoCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Edit Patient Information</h1>
+
+    <form method="POST">
+
+        <label>First Name</label>
+        <input
+            type="text"
+            name="first_name"
+            value="{{ patient['first_name'] }}"
+            required
+        >
+
+        <br><br>
+
+        <label>Last Name</label>
+        <input
+            type="text"
+            name="last_name"
+            value="{{ patient['last_name'] }}"
+            required
+        >
+
+        <br><br>
+
+        <label>Date of Birth</label>
+        <input
+            type="date"
+            name="date_of_birth"
+            value="{{ patient['date_of_birth'] or '' }}"
+        >
+
+        <br><br>
+
+        <label>Sex</label>
+        <select name="sex">
+            <option value="">Select Sex</option>
+
+            <option value="Male"
+                {% if patient['sex'] == 'Male' %}selected{% endif %}>
+                Male
+            </option>
+
+            <option value="Female"
+                {% if patient['sex'] == 'Female' %}selected{% endif %}>
+                Female
+            </option>
+        </select>
+
+        <br><br>
+
+        <label>Contact Number</label>
+        <input
+            type="text"
+            name="contact_number"
+            value="{{ patient['contact_number'] or '' }}"
+        >
+
+        <br><br>
+
+        <label>Address</label>
+        <textarea name="address">{{ patient['address'] or '' }}</textarea>
+
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+
+        <a href="{{ url_for('patients') }}">Cancel</a>
+
+    </form>
+
+</body>
+</html>
